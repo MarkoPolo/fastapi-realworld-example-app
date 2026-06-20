@@ -41,11 +41,11 @@ async def get_article_by_slug_from_path(
 ) -> Article:
     try:
         return await articles_repo.get_article_by_slug(slug=slug, requested_user=user)
-    except EntityDoesNotExist:
+    except EntityDoesNotExist as exc:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=strings.ARTICLE_DOES_NOT_EXIST_ERROR,
-        )
+        ) from exc
 
 
 def check_article_modification_permissions(
